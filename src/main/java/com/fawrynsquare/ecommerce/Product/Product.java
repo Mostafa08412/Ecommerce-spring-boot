@@ -6,6 +6,7 @@ import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 
+import java.math.BigDecimal;
 import java.util.Date;
 import java.util.UUID;
 
@@ -28,13 +29,13 @@ public class Product {
     private String name;
 
     @Column(unique = true , nullable = false)
-    private  String Sku;
+    private  String sku;
 
     @Column(length = 200  , nullable = false)
     private String description;
 
     @Column(precision = 10 , scale = 2 , nullable = false) // 8 digits . 2 digits
-    private float originalPrice;
+    private BigDecimal originalPrice;
 
     @CreationTimestamp
     private Date createdAt;

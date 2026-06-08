@@ -9,6 +9,7 @@ import java.util.UUID;
 @Repository
 public interface ProductRepository extends JpaRepository<Product, UUID> {
 
-    Optional<Product> findBySkuIgnoreCase(String sku);
+    Optional<Product> findBySku(String sku);
+    boolean existsBySku(String sku);
 
 }
